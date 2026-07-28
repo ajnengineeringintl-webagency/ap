@@ -801,11 +801,45 @@
             updateCount();
         });
 
-        // Contact Form Submission Handler
+        
+    </script>
+    <script>
+        // Contact Form Submission Handler with FormData
         const contactForm = document.getElementById('contactForm');
+
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            alert('Thank you! Your message has been sent successfully. We will be in touch soon.');
+
+            // Capture all form data using the FormData API
+            const formData = new FormData(contactForm);
+            
+            // Convert FormData entries to a plain JavaScript object (optional, useful for API payloads)
+            const formValues = Object.fromEntries(formData.entries());
+            
+            console.log('Submitted Form Data:', formValues);
+
+            // Example: Sending data via fetch API (Replace URL with your actual backend endpoint)
+            /*
+            fetch('https://your-backend-api.com/contact', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formValues),
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert('Success! Message sent.');
+                contactForm.reset();
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+                alert('Something went wrong. Please try again.');
+            });
+            */
+
+            // Default simulation feedback
+            alert(`Thank you, ${formValues.name || 'there'}! Your message has been received.`);
             contactForm.reset();
         });
     </script>
